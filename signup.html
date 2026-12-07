@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | EZZ.io</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="signup" class="auth-body">
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="auth-card">
+  <a class="brand" href="index.html">EZZ<span>.io</span></a>
+  <p class="notice" id="configNotice" hidden>Setup needed: paste your Supabase URL and key into <b>js/supabase.js</b>.</p>
+  <h1>Create your page</h1>
+  <p class="sub">Claim your username and make it yours.</p>
+  <button class="btn oauth discord" data-provider="discord" type="button">Sign up with Discord</button>
+  <button class="btn oauth google" data-provider="google" type="button">Sign up with Google</button>
+  <div class="or"><span>or use email</span></div>
+  <form id="signupForm" novalidate>
+    <label>Username<input id="suUser" autocomplete="username" maxlength="20" placeholder="yourname"></label>
+    <p class="hint" id="userHint"></p>
+    <label>Email<input id="suEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="suPw" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"></label>
+    <label>Confirm password<input id="suPw2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="signupErr"></p>
+    <button class="btn primary" type="submit">Create account</button>
+  </form>
+  <div id="verifyBox" class="verify" hidden>
+    <h2>Check your email</h2>
+    <p>We sent a verification link to <b id="verifyEmail"></b>. Open it, then <a href="login.html">log in</a>.</p>
+  </div>
+  <p class="links">Already have an account? <a href="login.html">Log in</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
 
