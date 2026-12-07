@@ -1,32 +1,33 @@
 // EZZ.io shared app helpers
 
 const EZZ = {
-  $: (selector, root = document) => root.querySelector(selector),
+  $: (selector, root = document) =>
+    root.querySelector(selector),
 
   $$: (selector, root = document) =>
     [...root.querySelectorAll(selector)],
 
   toast(message, type = "info") {
-    let toast = document.querySelector(".ezz-toast");
+    let container = document.getElementById("toasts");
 
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "ezz-toast";
-      document.body.appendChild(toast);
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toasts";
+      document.body.appendChild(container);
     }
 
+    const toast = document.createElement("div");
+    toast.className = "toast " + type;
     toast.textContent = message;
-    toast.dataset.type = type;
-    toast.classList.add("show");
+    container.appendChild(toast);
 
-    clearTimeout(this.toastTimer);
-
-    this.toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
+    setTimeout(() => {
+      toast.classList.add("out");
+      setTimeout(() => toast.remove(), 500);
     }, 3000);
   },
 
-  setLoading(button, loading, text = "Please wait...") {
+  busy(button, loading, text = "Please wait...") {
     if (!button) return;
 
     if (loading) {
@@ -38,6 +39,28 @@ const EZZ = {
         button.dataset.originalText || button.textContent;
       button.disabled = false;
     }
+  },
+
+  base() {
+    return new URL(".", window.location.href).href;
+  },
+
+  friendlyError(error) {
+    const message = error?.message || "";
+
+    if (message.includes("Invalid login credentials"))
+      return "Email or password is incorrect.";
+
+    if (message.includes("already registered"))
+      return "This email is already registered. Try logging in.";
+
+    if (message.includes("Password should be"))
+      return "Please use a stronger password.";
+
+    if (message.includes("rate limit"))
+      return "Too many attempts. Please try again later.";
+
+    return "Something went wrong. Please try again.";
   },
 
   isValidEmail(email) {
