@@ -1,2 +1,4 @@
 - name: Claude Code Action Official
   uses: anthropics/claude-code-action@v1
+  env: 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 
+  
