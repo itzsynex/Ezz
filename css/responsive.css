@@ -1,1 +1,7 @@
+/* css/responsive.css - small-screen tweaks (grows in later parts) */
+@media (max-width:480px){
+  .auth-body{align-items:flex-start;padding:14px}
+  .auth-card{padding:22px 18px;margin-top:8px}
+  input,.btn{font-size:16px} /* stops iPhone zoom-in */
+}
 
