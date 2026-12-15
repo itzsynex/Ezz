@@ -20,4 +20,3 @@ input,button{font:inherit;color:inherit}
 .toast.success{border-color:var(--good)}.toast.error{border-color:var(--bad)}
 .toast.out{opacity:0;transition:opacity .5s}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
-  
