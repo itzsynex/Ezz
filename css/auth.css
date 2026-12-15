@@ -23,4 +23,4 @@ input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.22)
 .notice{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:rgba(229,181,103,.12);border:1px solid rgba(229,181,103,.4);font-size:.85rem}
 .verify{padding:16px;border-radius:14px;background:rgba(89,217,154,.1);border:1px solid rgba(89,217,154,.4)}
 .verify h2{margin:0 0 6px;font-size:1.1rem}.verify p{margin:0}
-
+      
