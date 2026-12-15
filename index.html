@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ezz.io — Creator Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Special+Elite&display=swap');
+:root{--bg:#09090c;--panel:#111116;--panel2:#17171e;--line:#25242d;--text:#f5f3f8;--muted:#92909d;--accent:#b8bec8;--accent-dark:#737b87;--green:#52d18a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+.sidebar{border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:#0b0b0f}
+.brand{font:700 24px 'Space Grotesk';letter-spacing:-1.2px;padding:0 13px 30px}.brand span{color:#d2d5dc}
+.userbox{display:flex;align-items:center;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:25px}.userbox img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#24262b}.userbox b{display:block;font-size:13px}.userbox small{color:var(--muted);font-size:11px}
+.navlabel{font-size:10px;color:#696774;letter-spacing:1.4px;font-weight:700;padding:0 13px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aaa7b3;text-align:left;padding:11px 13px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:11px}.nav button.active,.nav button:hover{background:#25282e;color:#f4f5f7}.nav .ico{width:18px;text-align:center;font-size:15px}.sidebottom{margin-top:auto}.sidebottom button{width:100%;border:1px solid var(--line);background:#17191e;color:#d5d8de;border-radius:11px;padding:11px;font-size:12px}
+main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:#c1c5cd;font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:700}.topbar h1{font:600 clamp(25px,3vw,34px) 'Space Grotesk';margin:6px 0 0;letter-spacing:-1px}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17171d;color:#eee;font-size:12px}.btn.primary{background:linear-gradient(135deg,#aeb4bf,#626a76);border-color:#aeb4bf;color:white}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 12px 35px #0002}.panel h2{font:600 16px 'Space Grotesk';margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font:600 23px 'Space Grotesk';margin-top:7px}.stat em{font-style:normal;color:var(--green);font-size:10px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:11px;color:#c3bfca;font-weight:600}.field input,.field textarea,.field select{width:100%;border:1px solid #302d38;background:#0c0c11;color:#f5f3f8;border-radius:10px;padding:11px 12px;outline:none;font-size:12px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9da4af}.field textarea{min-height:76px;resize:vertical}.field input[type=color]{height:42px;padding:5px}.upload{border:1px dashed #454b55;border-radius:12px;padding:13px;color:#c7cbd2;font-size:11px;background:#17121c}.upload input{margin-top:9px;width:100%;font-size:11px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.preview{position:sticky;top:20px}.preview-card{overflow:hidden;border-radius:16px;border:1px solid #353a43;background:#0b0b10}.cover{height:115px;background:radial-gradient(ellipse at 50% 0%,#727984,#24272d 55%,#111116);background-size:cover;background-position:center}.profile{padding:0 18px 18px;text-align:center}.avatar{width:82px;height:82px;border-radius:50%;border:4px solid #0b0b10;object-fit:cover;margin-top:-42px;background:#24262b;box-shadow:0 0 0 2px #b8bec8}.profile h3{font:600 21px 'Space Grotesk';margin:10px 0 4px}.profile p{font-size:12px;color:#aaa6b3;margin:0}.status{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 11px;border-radius:20px;background:#17171d;color:#c9c5d0;font-size:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.socials{display:flex;justify-content:center;gap:9px;margin-top:15px}.socials span{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;color:#c7cbd2;font-size:12px}.connection{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);gap:10px}.connection:first-of-type{border-top:0}.connection b{font-size:12px}.connection small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{font-size:10px;color:#e0e3e8;background:#292d34;padding:6px 8px;border-radius:20px;white-space:nowrap}.notice{font-size:11px;color:#c6cad1;line-height:1.55;background:#1b1e24;border:1px solid #3a404a;padding:12px;border-radius:11px;margin-top:14px}.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sidebar{height:auto;position:relative;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 8px 12px}.userbox{display:none}.navlabel{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.sidebottom{display:none}.layout{grid-template-columns:minmax(0,1fr)}.preview{position:static}.topbar{margin-bottom:20px}}
+@media(max-width:560px){main{padding:22px 13px 40px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.stat small{font-size:10px}.editor-grid{grid-template-columns:1fr}.top-actions .btn:first-child{display:none}.panel{padding:16px}}
+
+.pv{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;border:1px solid #353a43;position:absolute;top:0;left:0;transform-origin:0 0;width:390px;height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;background:#0b0b10}
+.pv-bg{position:absolute;inset:-24px;z-index:-2;background-size:cover;background-position:center;transition:filter .3s}
+.pv-dim{position:absolute;inset:0;z-index:-1;background:#000;opacity:.35;transition:opacity .3s}
+.pv-sound{position:absolute;top:12px;left:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#0006;font-size:14px}
+.pv-views{position:absolute;left:14px;bottom:12px;font-size:11px;color:#ddd}
+.pc{display:flex;flex-direction:column;align-items:center;width:100%;animation:pvIn .6s ease both}@keyframes pvIn{from{opacity:0;transform:translateY(12px)}}
+.pc .avatar{width:96px;height:96px;margin:0;border:0;transition:box-shadow .3s,border-radius .3s}
+.pc h3{font:600 28px 'Space Grotesk';margin:14px 0 4px;transition:text-shadow .3s}
+.pc p{margin:0;font-size:13px;color:#e8e5ef}.loc{font-size:12px;margin-top:12px;color:#d9d6e2}
+.dcard{display:flex;align-items:center;gap:11px;padding:10px 16px 10px 12px;border-radius:16px;margin-top:16px;width:100%;max-width:270px;text-align:left;border:1px solid #ffffff24;background:#ffffff14;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dcard.solid{background:#17171d;backdrop-filter:none}.dcard.outline{background:transparent;backdrop-filter:none}
+.dav{position:relative}.dav img{width:42px;height:42px;border-radius:50%;display:block}.dav i{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:#747f8d;border:2px solid #1b1b22}
+.dcard b{display:block;font-size:13px}.dcard small{font-size:10px;color:#bdbac8;font-style:italic}
+.icons a{color:inherit}
+.icons{display:flex;gap:13px;margin-top:16px;justify-content:center;flex-wrap:wrap}.icons a{width:var(--is,28px);height:var(--is,28px);transition:transform .2s;display:block}.icons svg{width:100%;height:100%;display:block}.lrow{display:grid;grid-template-columns:104px 1fr 38px;gap:8px;margin-bottom:10px}.lrow select,.lrow input{width:100%;min-width:0;border:1px solid #302d38;background:#0c0c11;color:#f5f3f8;border-radius:10px;padding:10px;font-size:12px;outline:none}.lrow .btn{padding:0}.icons a:hover{transform:translateY(-3px) scale(1.1)}.icons img{width:100%;height:100%;filter:invert(1)}
+.field input[type=range]{padding:0;height:26px;accent-color:#b8bec8}
+.pvfit{position:relative;margin:0 auto;overflow:hidden;border-radius:16px}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg .btn{flex:1;font-size:11px}.seg .btn.on{border-color:#aeb4bf;background:#2a2d34}
+.pv.desk .avatar{width:130px;height:130px}.pv.desk h3{font-size:44px}.pv.desk p{font-size:16px}.pv.desk .loc{font-size:14px}.pv.desk .dcard{max-width:320px}.pv.desk .icons a{width:calc(var(--is,28px)*1.2);height:calc(var(--is,28px)*1.2)}.pv.desk .pv-views,.pv.desk .pv-sound{font-size:14px}
+@media(min-width:901px){.layout{grid-template-columns:minmax(300px,.8fr) minmax(0,1.7fr)}}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ezz<span>.</span>io</div>
+  <div class="userbox"><img id="sideAvatar" src="https://cdn.discordapp.com/embed/avatars/4.png" alt=""><div><b id="sideName">Ezz Creator</b><small>Free account · Demo</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="customize"><span class="ico">✦</span>Customize</button>
+    <button data-page="profile"><span class="ico">◉</span>Profile</button>
+    <button data-page="links"><span class="ico">↗</span>Links & Socials</button>
+    <button data-page="connections"><span class="ico">⌘</span>Connections</button>
+    <button data-page="background"><span class="ico">▧</span>Background & Music</button>
+    <button data-page="templates"><span class="ico">▤</span>Templates</button>
+  </nav>
+  <div class="sidebottom"><button id="openProfile">↗ &nbsp; Preview public page</button></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">Creator workspace</div><h1 id="pageTitle">Account overview</h1></div><div class="top-actions"><button class="btn" id="resetBtn">Reset demo</button><button class="btn primary" id="saveBtn">Save changes</button></div></header>
+  <div class="stats">
+    <div class="stat"><small>Profile views</small><strong>1,284</strong><em>↗ Demo analytics</em></div>
+    <div class="stat"><small>Profile completion</small><strong id="completion">80%</strong><em>Keep building</em></div>
+    <div class="stat"><small>Connections</small><strong>1 / 3</strong><em>Discord ready to connect</em></div>
+  </div>
+  <div class="layout">
+    <section>
+      <div class="panel" id="editorPanel">
+        <div class="section-head"><div><h2 id="editorTitle">Build your profile</h2><p class="sub" id="editorSub">Edit your details and see the preview update instantly.</p></div><span class="tag">LIVE EDITOR</span></div>
+        <div id="overviewContent">
+          <div class="connection"><div><b>Profile identity</b><small>Set your display name, bio and location</small></div><button class="btn" data-jump="profile">Edit</button></div>
+          <div class="connection"><div><b>Visual customization</b><small>Avatar, banner, colours and typography</small></div><button class="btn" data-jump="customize">Customize</button></div>
+          <div class="connection"><div><b>Connect your accounts</b><small>Discord connection setup</small></div><button class="btn" data-jump="connections">Connect</button></div>
+          <div class="notice">This is the first dashboard build. Profile editing and local preview work now. Real Discord sign-in and live presence will be connected through a secure backend in the next stage.</div>
+        </div>
+        <div id="profileContent" class="hidden">
+          <div class="field"><label>DISPLAY NAME</label><input id="nameInput" maxlength="28" value="Ezz Creator"></div>
+          <div class="field"><label>BIO</label><textarea id="bioInput" maxlength="120">Gamer · Creator · Building something different.</textarea></div>
+          <div class="field"><label>LOCATION</label><input id="locationInput" maxlength="35" value="Somewhere online"></div>
+          <div class="field"><label>DISCORD USERNAME (shown on card)</label><input id="dNameInput" maxlength="32" placeholder="yourname"></div>
+          <div class="field"><label>DISCORD CARD</label><select id="dcardInput"><option value="on">Show</option><option value="off">Hide</option></select></div>
+        </div>
+        <div id="customizeContent" class="hidden">
+          <div class="editor-grid">
+            <div class="field"><label>ACCENT COLOUR</label><input id="accentInput" type="color" value="#b8bec8"></div>
+            <div class="field"><label>NAME FONT</label><select id="fontInput"><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Special Elite">Typewriter</option><option value="monospace">Monospace</option></select></div>
+          </div>
+          <div class="field"><label>AVATAR IMAGE</label><div class="upload">Choose an image from your device<input id="avatarUpload" type="file" accept="image/*"></div></div>
+          <div class="field"><label>BACKGROUND IMAGE</label><div class="upload">Choose a background image<input id="bannerUpload" type="file" accept="image/*"></div></div>
+          <div class="field"><label>GLOW STRENGTH</label><input id="glowInput" type="range" min="0" max="30" value="12"></div>
+          <div class="field"><label>DISCORD CARD STYLE</label><select id="cardInput"><option value="">Glass</option><option value="solid">Solid</option><option value="outline">Outline</option></select></div>
+          <div class="field"><label>AVATAR SHAPE</label><select id="shapeInput"><option value="50%">Circle</option><option value="22%">Rounded square</option></select></div>
+        </div>
+        <div id="linksContent" class="hidden">
+          <div id="linkRows"></div>
+          <button class="btn" id="addLink" type="button">+ Add link</button>
+          <div class="editor-grid" style="margin-top:16px"><div class="field"><label>ICON SIZE</label><input id="iconSize" type="range" min="20" max="44" value="28"></div><div class="field"><label>ICON COLOUR</label><input id="iconColor" type="color" value="#ffffff"></div></div>
+          <p class="sub">Pick an icon, paste your link. Your profile shows only the icons, no names. Links are demo fields until profile storage is connected.</p>
+        </div>
+        <div id="connectionsContent" class="hidden">
+          <div class="connection"><div><b>Discord</b><small>Account identity and presence integration</small></div><span class="tag">Not connected</span></div>
+          <button class="btn primary" id="discordBtn">Connect Discord</button>
+          <div class="connection"><div><b>Google</b><small>Optional account sign-in</small></div><span class="tag">Coming next</span></div>
+          <div class="notice">Discord OAuth requires a registered Discord application and a secure backend to protect its client secret. This button is a setup placeholder, not a real login yet.</div>
+        </div>
+        <div id="backgroundContent" class="hidden">
+          <div class="field"><label>BACKGROUND COLOUR</label><input id="bgInput" type="color" value="#1c1a2e"></div>
+          <div class="field"><label>BACKGROUND BLUR</label><input id="bgBlur" type="range" min="0" max="20" value="0"></div>
+          <div class="field"><label>DARKNESS OVERLAY</label><input id="bgDim" type="range" min="0" max="90" value="35"></div>
+          <div class="field"><label>MUSIC FILE</label><div class="upload">Choose an audio file<input id="musicUpload" type="file" accept="audio/*"></div></div>
+          <p class="sub">Background image upload and hosted music player will be added in the next build.</p>
+        </div>
+        <div id="templatesContent" class="hidden">
+          <div class="connection"><div><b>Midnight</b><small>Minimal charcoal with silver accent</small></div><button class="btn" id="midnightBtn">Apply</button></div>
+          <div class="connection"><div><b>Monochrome</b><small>Clean black and silver</small></div><button class="btn" id="monoBtn">Apply</button></div>
+          <div class="connection"><div><b>Deep space</b><small>Deep graphite with silver accent</small></div><button class="btn" id="spaceBtn">Apply</button></div>
+        </div>
+      </div>
+    </section>
+    <aside class="preview">
+      <div class="panel">
+        <div class="section-head"><div><h2>Live profile preview</h2><p class="sub">Your changes appear here instantly.</p></div><span class="tag">PREVIEW</span></div>
+        <div class="pvfit" id="pvbox"><div class="pv" id="pv"><div class="pv-bg" id="cover"></div><div class="pv-dim" id="pvDim"></div>
+          <span class="pv-sound">🔊</span>
+          <div class="pc">
+            <img class="avatar" id="previewAvatar" src="https://cdn.discordapp.com/embed/avatars/4.png" alt="Profile avatar">
+            <h3 id="previewName">Ezz Creator</h3><p id="previewBio">Gamer · Creator · Building something different.</p>
+            <div class="loc">📍 <span id="previewLocation">Somewhere online</span></div>
+            <div class="dcard" id="dcard"><div class="dav"><img src="https://cdn.discordapp.com/embed/avatars/1.png" alt=""><i></i></div><div><b id="dName">yourname</b><small>last seen less than a minute ago</small></div></div>
+            <div class="icons" id="icons"></div>
+          </div>
+          <span class="pv-views">👁 1,284</span>
+        </div></div>
+        <div style="padding-top:17px"><div class="connection"><div><b>Discord presence</b><small>Live status integration</small></div><span class="tag">Setup needed</span></div></div>
+      </div>
+    </aside>
+  </div>
+</main>
+</div>
+<script>
+const pages=['overview','customize','profile','links','connections','background','templates'];
+const titles={overview:'Account overview',customize:'Customize your profile',profile:'Profile settings',links:'Links & socials',connections:'Account connections',background:'Background & music',templates:'Choose a style'};
+function showPage(page){
+  pages.forEach(p=>{document.getElementById(p==='overview'?'overviewContent':p+'Content').classList.toggle('hidden',p!==page)});
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.getElementById('pageTitle').textContent=titles[page];
+  document.getElementById('editorTitle').textContent=page==='overview'?'Build your profile':titles[page];
+  document.getElementById('editorSub').textContent=page==='overview'?'Edit your details and see the preview update instantly.':'Make changes and watch your profile preview update.';
+}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.jump)));
+function bind(input,fn){document.getElementById(input).addEventListener('input',e=>fn(e.target.value))}
+bind('nameInput',v=>{previewName.textContent=v||'Your name';sideName.textContent=v||'Your name'});
+bind('bioInput',v=>previewBio.textContent=v);
+bind('locationInput',v=>previewLocation.textContent=v);
+const $=id=>docu
